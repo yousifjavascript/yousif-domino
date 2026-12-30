@@ -4,256 +4,382 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>y.ous.if — دومينو كلاسيكي — 3 جولات</title>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap)" rel="stylesheet" />
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { cairo: ['Cairo', 'system-ui', 'sans-serif'] },
-          colors: {
-            gold: { 300: '#fde68a', 400: '#f5c542', 500: '#d4a017', 600: '#b45309' },
-            felt: { DEFAULT: '#1f6f78', dark: '#134950' }
-          }
-        }
-      }
-    };
-  </script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
-      font-family: 'Cairo', system-ui, sans-serif;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: #0b1114;
       color: #f8fafc;
     }
+    body { display: flex; flex-direction: column; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(2, 6, 23, 0.94);
+      border-bottom: 1px solid #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #f5c542; color: #020617;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .logo-inner {
+      width: 16px; height: 24px; border: 2px solid #020617;
+      border-radius: 3px; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 2px;
+    }
+    .logo-dot { width: 4px; height: 4px; border-radius: 50%; background: #020617; margin: 0 auto; }
+    .brand-title { font-weight: 800; font-size: 16px; color: #fde68a; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: #94a3b8; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .status-pill {
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15); color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .btn-sm {
+      font-size: 12px; padding: 6px 12px; border-radius: 8px;
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+      cursor: pointer; font-weight: 700;
+    }
+
+    /* Lobby */
+    #lobby {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%; max-width: 440px;
+      background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 18px; padding: 24px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .center { text-align: center; }
+    .badge-top {
+      display: inline-block; font-size: 12px; padding: 4px 12px;
+      border-radius: 999px; background: rgba(31, 111, 120, 0.35);
+      color: #99f6e4; border: 1px solid rgba(45, 212, 191, 0.35);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 4px 0; font-size: 30px; color: #f5c542; }
+    .subtitle { margin: 0; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+    label { display: block; font-size: 14px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%; border-radius: 12px; background: #020617;
+      border: 1px solid #334155; padding: 11px 14px;
+      color: #f1f5f9; font-size: 15px; outline: none;
+    }
+    input[type="text"]:focus { border-color: #f5c542; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .max-btn {
+      border-radius: 12px; padding: 12px; text-align: center;
+      border: 1px solid #334155; background: #020617; color: #e2e8f0;
+      cursor: pointer; font-family: inherit;
+    }
+    .max-btn.active {
+      border: 2px solid #f5c542; background: rgba(212, 160, 23, 0.16);
+    }
+    .max-num { font-size: 20px; font-weight: 800; color: #fde68a; }
+    .max-lbl { font-size: 12px; font-weight: 700; }
+    .max-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .btn-primary {
+      width: 100%; padding: 13px; border-radius: 12px; border: none;
+      font-weight: 800; font-size: 15px; color: #020617; cursor: pointer;
+      background: linear-gradient(to left, #d4a017, #fde68a);
+      box-shadow: 0 6px 16px rgba(212, 160, 23, 0.25);
+      font-family: inherit;
+    }
+    .btn-teal {
+      width: 100%; padding: 13px; border-radius: 12px;
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      font-weight: 700; font-size: 15px; color: #ccfbf1;
+      background: #1f6f78; cursor: pointer; font-family: inherit;
+    }
+    .btn-teal:hover { background: #134950; }
+    .divider-line { border-top: 1px solid #1e293b; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .join-row { display: flex; gap: 8px; }
+    .join-btn {
+      padding: 10px 16px; border-radius: 12px; border: none;
+      background: #1f6f78; color: #fff; font-weight: 700; cursor: pointer;
+      font-family: inherit; flex-shrink: 0;
+    }
+    .join-input { text-align: center; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* Game Screen */
+    #gameScreen {
+      flex: 1; display: flex; flex-direction: column; gap: 12px;
+      padding: 12px; max-width: 1100px; width: 100%; margin: 0 auto;
+    }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 14px; padding: 10px 14px;
+    }
+    .topbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 700; }
+    .code-val { color: #f5c542; font-family: monospace; font-size: 15px; }
+    .btn-copy {
+      font-size: 12px; padding: 4px 10px; border-radius: 8px;
+      background: rgba(212, 160, 23, 0.2); color: #fde68a;
+      border: 1px solid rgba(245, 197, 66, 0.45); cursor: pointer; font-family: inherit;
+    }
+    .round-pill { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: #1e293b; color: #e2e8f0; }
+    #turnBanner { font-size: 14px; font-weight: 800; color: #5eead4; }
+
+    #playersBar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 768px) { #playersBar { grid-template-columns: repeat(4, 1fr); } }
+    .player-card {
+      border-radius: 12px; padding: 8px 12px;
+      background: #020617; border: 1px solid #1e293b;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .player-card.active { background: rgba(212, 160, 23, 0.16); border-color: #f5c542; }
+    .p-name { font-size: 12px; font-weight: 800; color: #f1f5f9; }
+    .p-count { font-size: 11px; color: #94a3b8; }
+    .p-score { font-size: 14px; font-weight: 800; color: #fde68a; }
+
+    /* Wood Table */
     .wood-table {
+      flex: 1; min-height: 320px; border-radius: 22px;
+      position: relative; overflow: hidden; padding: 16px;
+      display: flex; align-items: center; justify-content: center;
       background:
         radial-gradient(circle at 50% 45%, rgba(255,235,195,0.14), rgba(0,0,0,0.45)),
         repeating-linear-gradient(90deg, #b8834d 0px, #a9733e 6px, #c4915a 12px, #9f6a37 18px);
       border: 6px solid #134950;
       box-shadow: inset 0 0 36px rgba(0,0,0,0.45), 0 14px 36px rgba(0,0,0,0.55);
     }
+    #boardInner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 6px; align-content: center;
+    }
+    #boardEmpty {
+      color: #fef3c7; font-size: 14px; font-weight: 700;
+      background: rgba(0,0,0,0.45); padding: 8px 16px; border-radius: 999px;
+      position: absolute;
+    }
+
+    /* Domino Tiles */
     .tile {
       position: relative;
       background: linear-gradient(145deg, #fffdf7 0%, #f3ead6 100%);
-      border: 1.5px solid #2b2118;
-      border-radius: 8px;
+      border: 1.5px solid #2b2118; border-radius: 8px;
       box-shadow: 0 4px 0 #8a7356, 0 6px 12px rgba(0,0,0,0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none; transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
     .tile.playable {
-      cursor: pointer;
-      border-color: #eab308;
-      box-shadow: 0 0 0 2px rgba(245,197,66,0.55), 0 5px 0 #8a7356;
+      cursor: pointer; border-color: #eab308;
+      box-shadow: 0 0 0 2px rgba(245,197,66,0.6), 0 5px 0 #8a7356;
     }
     .tile.playable:hover { transform: translateY(-6px) scale(1.04); }
     .tile.selected {
-      transform: translateY(-10px) scale(1.06);
-      border-color: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34,197,94,0.65), 0 8px 0 #8a7356;
+      transform: translateY(-10px) scale(1.06); border-color: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.7), 0 8px 0 #8a7356;
     }
     .tile.h { width: 78px; height: 40px; flex-direction: row; }
     .tile.v { width: 40px; height: 78px; flex-direction: column; }
     .tile.h .divider { width: 1.5px; height: 76%; background: #2b2118; }
     .tile.v .divider { height: 1.5px; width: 76%; background: #2b2118; }
-    .half { flex: 1; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 4px; place-items: center; }
-    .pip { width: 6px; height: 6px; border-radius: 9999px; background: #1c1917; box-shadow: inset 0 1px 1px rgba(255,255,255,0.35); }
+    .half {
+      flex: 1; width: 100%; height: 100%;
+      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      padding: 4px; place-items: center;
+    }
+    .pip { width: 6px; height: 6px; border-radius: 50%; background: #1c1917; }
     .pip.hidden-pip { opacity: 0; }
     .end-badge {
-      position: absolute;
-      top: -10px;
-      background: #f5c542;
-      color: #111827;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      border: 1px solid #78350f;
-      z-index: 20;
+      position: absolute; top: -10px;
+      background: #f5c542; color: #111827; font-weight: 800; font-size: 10px;
+      padding: 1px 6px; border-radius: 999px; border: 1px solid #78350f; z-index: 20;
     }
+    .end-badge.left { left: 2px; }
+    .end-badge.right { right: 2px; }
+
+    /* Hand & Controls */
+    .hand-panel {
+      background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .hand-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .hand-info { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #cbd5e1; }
+    .ends-pill { background: #1e293b; color: #fcd34d; padding: 2px 8px; border-radius: 6px; }
+    .action-btns { display: flex; gap: 8px; }
+    .btn-draw {
+      padding: 7px 14px; border-radius: 10px; border: none; font-weight: 700; font-size: 13px;
+      background: #f59e0b; color: #020617; cursor: pointer; font-family: inherit;
+    }
+    .btn-pass {
+      padding: 7px 14px; border-radius: 10px; border: none; font-weight: 700; font-size: 13px;
+      background: #334155; color: #fff; cursor: pointer; font-family: inherit;
+    }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    #handContainer {
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 10px; min-height: 90px; padding: 4px 0;
+    }
+
+    /* Modal & Toast */
+    #modal {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #0f172a; border: 1px solid rgba(245, 197, 66, 0.45);
+      border-radius: 18px; max-width: 400px; width: 100%;
+      padding: 24px; text-align: center;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    #modalBadge {
+      align-self: center; font-size: 12px; padding: 4px 12px;
+      border-radius: 999px; background: rgba(212, 160, 23, 0.2); color: #fde68a;
+    }
+    #modalTitle { margin: 0; font-size: 22px; color: #fff; }
+    #modalDesc { margin: 0; font-size: 14px; color: #cbd5e1; }
+    #modalScores {
+      background: #020617; border: 1px solid #1e293b; border-radius: 12px;
+      padding: 12px; font-size: 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .score-row { display: flex; justify-content: space-between; }
     #toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
+      position: fixed; bottom: 20px; left: 50%;
       transform: translateX(-50%) translateY(20px);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 100;
+      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 100;
+      padding: 10px 18px; border-radius: 12px;
+      background: #0f172a; color: #fde68a; border: 1px solid rgba(245, 197, 66, 0.45);
+      font-size: 14px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800 px-4 py-2.5 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-gold-400 text-slate-950 font-extrabold flex items-center justify-center shadow">
-        <div class="w-4 h-6 border-2 border-slate-950 rounded-sm flex flex-col justify-between p-0.5">
-          <span class="w-1 h-1 rounded-full bg-slate-950 mx-auto"></span>
-          <span class="w-1 h-1 rounded-full bg-slate-950 mx-auto"></span>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <div class="logo-inner">
+          <span class="logo-dot"></span>
+          <span class="logo-dot"></span>
         </div>
       </div>
       <div>
-        <div class="font-extrabold text-base leading-tight text-gold-300">y.ous.if</div>
-        <div class="text-xs text-slate-400">دومينو كلاسيكي — 3 جولات</div>
+        <div class="brand-title">y.ous.if</div>
+        <div class="brand-sub">دومينو كلاسيكي — 3 جولات</div>
       </div>
     </div>
-    <div class="flex items-center gap-2">
-      <span id="connStatus" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-        ● جاهز محلياً
-      </span>
-      <button id="btnLeave" class="hidden text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
-        خروج
-      </button>
+    <div class="header-actions">
+      <span id="connStatus" class="status-pill">● جاهز محلياً</span>
+      <button id="btnLeave" type="button" class="btn-sm hidden">خروج</button>
     </div>
   </header>
 
-  <!-- Lobby -->
-  <main id="lobby" class="flex-1 flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900/95 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-5">
-      <div class="text-center space-y-1.5">
-        <div class="inline-block text-xs px-3 py-1 rounded-full bg-felt/40 text-teal-200 border border-teal-500/30">
-          ★ طاولة الدومينو الخشبية الكلاسيكية
-        </div>
-        <h1 class="text-3xl font-extrabold text-gold-400">y.ous.if</h1>
-        <p class="text-sm text-slate-300">
-          العب الدومينو مع أصدقائك (2 أو 4 لاعبين) بنظام 3 جولات — أنشئ غرفة أو العب فوراً ضد بوت!
-        </p>
+  <main id="lobby">
+    <div class="card">
+      <div class="center">
+        <div class="badge-top">★ طاولة الدومينو الخشبية الكلاسيكية</div>
+        <h1>y.ous.if</h1>
+        <p class="subtitle">العب الدومينو مع أصدقائك (2 أو 4 لاعبين) بنظام 3 جولات — أنشئ غرفة أو العب فوراً ضد بوت!</p>
       </div>
 
-      <div class="space-y-1.5">
-        <label for="playerName" class="block text-sm font-bold text-slate-200">اسم اللاعب</label>
-        <input id="playerName" type="text" maxlength="18" placeholder="مثال: يوسف"
-          class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-gold-400" />
+      <div>
+        <label for="playerName">اسم اللاعب</label>
+        <input id="playerName" type="text" maxlength="18" placeholder="مثال: يوسف" />
       </div>
 
-      <div class="space-y-2">
-        <div class="text-sm font-bold text-slate-200">اختر عدد اللاعبين</div>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" data-max="2" class="max-btn rounded-xl p-3 border-2 border-gold-400 bg-gold-500/15 text-center">
-            <div class="text-xl font-extrabold text-gold-300">2</div>
-            <div class="text-xs font-bold">لاعبان (1 ضد 1)</div>
-            <div class="text-[11px] text-slate-400">7 قطع + 14 في السوق</div>
+      <div>
+        <label>اختر عدد اللاعبين</label>
+        <div class="grid-2">
+          <button type="button" data-max="2" class="max-btn active">
+            <div class="max-num">2</div>
+            <div class="max-lbl">لاعبان (1 ضد 1)</div>
+            <div class="max-sub">7 قطع + 14 في السوق</div>
           </button>
-          <button type="button" data-max="4" class="max-btn rounded-xl p-3 border border-slate-700 bg-slate-950 text-center">
-            <div class="text-xl font-extrabold text-slate-200">4</div>
-            <div class="text-xs font-bold">4 لاعبين</div>
-            <div class="text-[11px] text-slate-400">7 قطع لكل لاعب (28 كاملة)</div>
+          <button type="button" data-max="4" class="max-btn">
+            <div class="max-num">4</div>
+            <div class="max-lbl">4 لاعبين</div>
+            <div class="max-sub">7 قطع لكل لاعب (28 كاملة)</div>
           </button>
         </div>
       </div>
 
-      <button id="btnCreateRoom" type="button"
-        class="w-full py-3 rounded-xl font-extrabold text-slate-950 bg-gradient-to-l from-gold-500 to-gold-300 hover:brightness-105 shadow-lg">
-        إنشاء غرفة جديدة
-      </button>
+      <button id="btnCreateRoom" type="button" class="btn-primary">إنشاء غرفة جديدة</button>
+      <button id="btnBotGame" type="button" class="btn-teal">🤖 لعب سريع ضد بوت</button>
 
-      <button id="btnBotGame" type="button"
-        class="w-full py-3 rounded-xl font-bold text-teal-100 bg-felt hover:bg-felt-dark border border-teal-400/30">
-        🤖 لعب سريع ضد بوت
-      </button>
-
-      <div class="pt-2 border-t border-slate-800 space-y-2">
-        <div class="text-xs text-center text-slate-400">أو الانضمام برمز</div>
-        <div class="flex gap-2">
-          <button id="btnJoinRoom" type="button"
-            class="px-4 py-2.5 rounded-xl font-bold bg-felt text-white hover:bg-felt-dark shrink-0">
-            انضمام
-          </button>
-          <input id="joinCode" type="text" maxlength="6" placeholder="(A7K9P2) رمز الغرفة"
-            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-center uppercase tracking-widest text-slate-100 focus:outline-none focus:border-gold-400" />
+      <div class="divider-line">
+        <div class="center" style="font-size:12px;color:#94a3b8;">أو الانضمام برمز</div>
+        <div class="join-row">
+          <button id="btnJoinRoom" type="button" class="join-btn">انضمام</button>
+          <input id="joinCode" type="text" maxlength="6" class="join-input" placeholder="(A7K9P2) رمز الغرفة" />
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Game Screen -->
-  <section id="gameScreen" class="hidden flex-1 flex flex-col p-3 md:p-5 gap-3 max-w-6xl w-full mx-auto">
-    <!-- Top Info Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-2.5">
-      <div class="flex items-center gap-3 flex-wrap">
-        <div class="text-sm font-bold">
-          الغرفة: <span id="roomCodeLabel" class="text-gold-400 font-mono">------</span>
-        </div>
-        <button id="btnCopyLink" type="button" class="text-xs px-3 py-1 rounded-lg bg-gold-500/20 text-gold-300 border border-gold-400/40 hover:bg-gold-500/30">
-          نسخ رابط الدعوة
-        </button>
-        <div class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">
-          الجولة <span id="roundLabel" class="font-bold text-gold-300">1</span> من 3
-        </div>
+  <section id="gameScreen" class="hidden">
+    <div class="topbar">
+      <div class="topbar-group">
+        <span>الغرفة: <span id="roomCodeLabel" class="code-val">------</span></span>
+        <button id="btnCopyLink" type="button" class="btn-copy">نسخ رابط الدعوة</button>
+        <span class="round-pill">الجولة <strong id="roundLabel">1</strong> من 3</span>
       </div>
-      <div id="turnBanner" class="text-sm font-extrabold text-teal-300">بانتظار اللاعبين...</div>
+      <div id="turnBanner">بانتظار اللاعبين...</div>
     </div>
 
-    <!-- Players Scores -->
-    <div id="playersBar" class="grid grid-cols-2 md:grid-cols-4 gap-2"></div>
+    <div id="playersBar"></div>
 
-    <!-- Board -->
-    <div class="wood-table rounded-3xl relative flex-1 min-h-[340px] md:min-h-[440px] overflow-hidden flex items-center justify-center p-4">
-      <div id="boardInner" class="relative w-full h-full flex items-center justify-center flex-wrap gap-1.5 content-center"></div>
-      <div id="boardEmpty" class="text-amber-100/80 text-sm font-bold bg-black/35 px-4 py-2 rounded-full">
-        الطاولة فارغة — ابدأ بوضع أول قطعة
-      </div>
+    <div class="wood-table">
+      <div id="boardInner"></div>
+      <div id="boardEmpty">الطاولة فارغة — ابدأ بوضع أول قطعة</div>
     </div>
 
-    <!-- Controls & Hand -->
-    <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-3.5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-xs text-slate-300">
-          <span>السوق: <strong id="boneyardCount" class="text-gold-300">0</strong></span>
-          <span id="endsLabel" class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 hidden">الأطراف: -</span>
+    <div class="hand-panel">
+      <div class="hand-controls">
+        <div class="hand-info">
+          <span>السوق: <strong id="boneyardCount" style="color:#fde68a;">0</strong></span>
+          <span id="endsLabel" class="ends-pill hidden">الأطراف: -</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btnDraw" type="button" class="px-3.5 py-1.5 rounded-xl text-sm font-bold bg-amber-500 text-slate-950 disabled:opacity-40">
-            سحب من السوق
-          </button>
-          <button id="btnPass" type="button" class="px-3.5 py-1.5 rounded-xl text-sm font-bold bg-slate-700 text-white disabled:opacity-40">
-            تمرير الدور
-          </button>
+        <div class="action-btns">
+          <button id="btnDraw" type="button" class="btn-draw">سحب من السوق</button>
+          <button id="btnPass" type="button" class="btn-pass">تمرير الدور</button>
         </div>
       </div>
-
-      <div id="handContainer" class="flex items-center justify-center flex-wrap gap-2.5 min-h-[92px] py-1"></div>
+      <div id="handContainer"></div>
     </div>
   </section>
 
-  <!-- Round / Match Modal -->
-  <div id="modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-gold-400/40 rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
-      <div id="modalBadge" class="text-xs inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300">نتيجة الجولة</div>
-      <h2 id="modalTitle" class="text-2xl font-extrabold text-white">انتهت الجولة</h2>
-      <p id="modalDesc" class="text-sm text-slate-300"></p>
-      <div id="modalScores" class="space-y-1.5 text-sm bg-slate-950/80 rounded-xl p-3 border border-slate-800"></div>
-      <button id="modalAction" type="button" class="w-full py-3 rounded-xl font-extrabold bg-gold-400 text-slate-950">
-        الجولة التالية
-      </button>
+  <div id="modal" class="hidden">
+    <div class="modal-box">
+      <div id="modalBadge">نتيجة الجولة</div>
+      <h2 id="modalTitle">انتهت الجولة</h2>
+      <p id="modalDesc"></p>
+      <div id="modalScores"></div>
+      <button id="modalAction" type="button" class="btn-primary">الجولة التالية</button>
     </div>
   </div>
 
-  <div id="toast" class="px-4 py-2.5 rounded-xl bg-slate-900 text-gold-300 border border-gold-400/40 text-sm font-bold shadow-xl"></div>
+  <div id="toast"></div>
 
-  <script type="module">
-    // ضع مفاتيح Firebase الخاصة بمشروعك هنا إذا أردت المزامنة السحابية عبر الإنترنت
-    const USER_FIREBASE_CONFIG = null;
-
+  <script>
     const PIP_MAP = {
-      0: [],
-      1: [4],
-      2: [0, 8],
-      3: [0, 4, 8],
-      4: [0, 2, 6, 8],
-      5: [0, 2, 4, 6, 8],
-      6: [0, 2, 3, 5, 6, 8]
+      0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8],
+      4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
     };
 
     const $ = (id) => document.getElementById(id);
@@ -288,9 +414,7 @@
     function buildDeck() {
       const tiles = [];
       for (let a = 0; a <= 6; a++) {
-        for (let b = a; b <= 6; b++) {
-          tiles.push({ id: `${a}-${b}`, a, b });
-        }
+        for (let b = a; b <= 6; b++) tiles.push({ id: `${a}-${b}`, a, b });
       }
       for (let i = tiles.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -314,10 +438,7 @@
     }
 
     function clearBotTimer() {
-      if (botTimer) {
-        clearTimeout(botTimer);
-        botTimer = null;
-      }
+      if (botTimer) { clearTimeout(botTimer); botTimer = null; }
     }
 
     function createFaceEl(value) {
@@ -343,25 +464,19 @@
       return tile;
     }
 
-    function storageKey(code) {
-      return `yousif_domino_room_${code}`;
-    }
+    function storageKey(code) { return `yousif_domino_room_${code}`; }
 
     function subscribeRoom(code) {
       currentRoomCode = code;
       if (channel) channel.close();
-      channel = new BroadcastChannel(`yousif_domino_${code}`);
-      channel.onmessage = (ev) => {
-        if (ev.data && ev.data.room) {
-          currentRoom = ev.data.room;
-          renderGame();
-        }
-      };
-      const raw = localStorage.getItem(storageKey(code));
-      if (raw) {
-        currentRoom = JSON.parse(raw);
-        renderGame();
+      if (typeof BroadcastChannel !== 'undefined') {
+        channel = new BroadcastChannel(`yousif_domino_${code}`);
+        channel.onmessage = (ev) => {
+          if (ev.data && ev.data.room) { currentRoom = ev.data.room; renderGame(); }
+        };
       }
+      const raw = localStorage.getItem(storageKey(code));
+      if (raw) { currentRoom = JSON.parse(raw); renderGame(); }
     }
 
     function commitRoom(room) {
@@ -375,390 +490,21 @@
     function createInitialRound(players, roundNum = 1, starterIdx = 0) {
       const deck = buildDeck();
       const hands = {};
-      for (const p of players) {
-        hands[p.id] = deck.splice(0, 7);
-      }
+      for (const p of players) hands[p.id] = deck.splice(0, 7);
       return {
-        round: roundNum,
-        maxRounds: 3,
-        boneyard: deck,
-        chain: [],
-        turnIndex: starterIdx % players.length,
-        passesInRow: 0,
-        status: 'playing',
-        roundResult: null,
-        hands
+        round: roundNum, maxRounds: 3, boneyard: deck, chain: [],
+        turnIndex: starterIdx % players.length, passesInRow: 0,
+        status: 'playing', roundResult: null, hands
       };
     }
 
     function createRoom({ isBot = false, maxPlayers = 2, playerName = 'يوسف' }) {
       const code = generateRoomCode();
-      const players = [{ id: clientId, name: playerName.trim() || 'يوسف', score: 0, isBot: false }];
+      const players = [{ id: clientId, name: (playerName || '').trim() || 'يوسف', score: 0, isBot: false }];
       if (isBot) {
         for (let i = 1; i < maxPlayers; i++) {
           players.push({ id: `bot_${i}`, name: `بوت ${i}`, score: 0, isBot: true });
         }
       }
       const room = {
-        code,
-        maxPlayers,
-        isBotGame: isBot,
-        players,
-        roundState: createInitialRound(players, 1, 0),
-        matchWinner: null
-      };
-      subscribeRoom(code);
-      commitRoom(room);
-      const url = new URL(window.location.href);
-      url.searchParams.set('room', code);
-      window.history.replaceState({}, '', url.toString());
-      toast(`تم إنشاء الغرفة ${code}`);
-    }
-
-    function joinRoom(code, playerName = 'لاعب') {
-      const clean = (code || '').trim().toUpperCase();
-      if (!clean) return toast('أدخل رمز الغرفة أولاً');
-      const raw = localStorage.getItem(storageKey(clean));
-      if (!raw) return toast('الغرفة غير موجودة على هذا الجهاز');
-      const room = JSON.parse(raw);
-      const exists = room.players.some((p) => p.id === clientId);
-      if (!exists) {
-        if (room.players.length >= room.maxPlayers) return toast('الغرفة ممتلئة');
-        room.players.push({ id: clientId, name: playerName.trim() || `لاعب ${room.players.length + 1}`, score: 0, isBot: false });
-        room.roundState.hands[clientId] = room.roundState.boneyard.splice(0, 7);
-      }
-      subscribeRoom(clean);
-      commitRoom(room);
-      toast(`تم الانضمام إلى الغرفة ${clean}`);
-    }
-
-    function playTile(playerId, tileId, preferredSide = null) {
-      if (!currentRoom || currentRoom.roundState.status !== 'playing') return;
-      const rs = currentRoom.roundState;
-      const currentPlayer = currentRoom.players[rs.turnIndex];
-      if (!currentPlayer || currentPlayer.id !== playerId) return toast('ليس دورك الآن');
-
-      const hand = rs.hands[playerId] || [];
-      const idx = hand.findIndex((t) => t.id === tileId);
-      if (idx === -1) return;
-      const tile = hand[idx];
-      const sides = canPlayTile(tile, rs.chain);
-      if (sides.length === 0) return toast('هذه القطعة لا تطابق الأطراف');
-
-      const side = preferredSide && sides.includes(preferredSide) ? preferredSide : sides[0];
-      hand.splice(idx, 1);
-      rs.passesInRow = 0;
-
-      if (rs.chain.length === 0) {
-        rs.chain.push({ tileId: tile.id, left: tile.a, right: tile.b, isDouble: tile.a === tile.b });
-      } else if (side === 'left') {
-        const target = rs.chain[0].left;
-        const nextLeft = tile.b === target ? tile.a : tile.b;
-        rs.chain.unshift({ tileId: tile.id, left: nextLeft, right: target, isDouble: tile.a === tile.b });
-      } else {
-        const target = rs.chain[rs.chain.length - 1].right;
-        const nextRight = tile.a === target ? tile.b : tile.a;
-        rs.chain.push({ tileId: tile.id, left: target, right: nextRight, isDouble: tile.a === tile.b });
-      }
-
-      selectedTileId = null;
-
-      if (hand.length === 0) {
-        finishRound(playerId, 'empty_hand');
-        return;
-      }
-
-      rs.turnIndex = (rs.turnIndex + 1) % currentRoom.players.length;
-      commitRoom(currentRoom);
-    }
-
-    function drawFromBoneyard(playerId) {
-      if (!currentRoom || currentRoom.roundState.status !== 'playing') return;
-      const rs = currentRoom.roundState;
-      const currentPlayer = currentRoom.players[rs.turnIndex];
-      if (!currentPlayer || currentPlayer.id !== playerId) return toast('ليس دورك الآن');
-      if (rs.boneyard.length === 0) return toast('السوق فارغ');
-
-      const drawn = rs.boneyard.pop();
-      rs.hands[playerId].push(drawn);
-      commitRoom(currentRoom);
-    }
-
-    function passTurn(playerId) {
-      if (!currentRoom || currentRoom.roundState.status !== 'playing') return;
-      const rs = currentRoom.roundState;
-      const currentPlayer = currentRoom.players[rs.turnIndex];
-      if (!currentPlayer || currentPlayer.id !== playerId) return toast('ليس دورك الآن');
-
-      const hand = rs.hands[playerId] || [];
-      const hasMove = hand.some((t) => canPlayTile(t, rs.chain).length > 0);
-      if (hasMove && rs.chain.length > 0) return toast('لديك قطعة صالحة للعب');
-
-      rs.passesInRow += 1;
-      if (rs.boneyard.length === 0 && rs.passesInRow >= currentRoom.players.length) {
-        let winner = currentRoom.players[0];
-        let minSum = pipSum(rs.hands[winner.id]);
-        for (const p of currentRoom.players) {
-          const s = pipSum(rs.hands[p.id]);
-          if (s < minSum) {
-            minSum = s;
-            winner = p;
-          }
-        }
-        finishRound(winner.id, 'blocked');
-        return;
-      }
-
-      rs.turnIndex = (rs.turnIndex + 1) % currentRoom.players.length;
-      commitRoom(currentRoom);
-    }
-
-    function finishRound(winnerId, reason) {
-      const rs = currentRoom.roundState;
-      let points = 0;
-      for (const p of currentRoom.players) {
-        if (p.id !== winnerId) points += pipSum(rs.hands[p.id]);
-      }
-      const winner = currentRoom.players.find((p) => p.id === winnerId);
-      if (winner) winner.score += points;
-
-      rs.status = 'round_over';
-      rs.roundResult = { winnerId, winnerName: winner?.name || 'فائز', points, reason };
-
-      if (rs.round >= rs.maxRounds) {
-        const sorted = [...currentRoom.players].sort((a, b) => b.score - a.score);
-        currentRoom.matchWinner = sorted[0];
-        rs.status = 'match_over';
-      }
-      commitRoom(currentRoom);
-    }
-
-    function scheduleBotIfNeeded() {
-      clearBotTimer();
-      if (!currentRoom || currentRoom.roundState.status !== 'playing') return;
-      const rs = currentRoom.roundState;
-      const p = currentRoom.players[rs.turnIndex];
-      if (!p || !p.isBot) return;
-
-      botTimer = setTimeout(() => {
-        if (!currentRoom || currentRoom.roundState.status !== 'playing') return;
-        const hand = currentRoom.roundState.hands[p.id] || [];
-        const playable = hand.find((t) => canPlayTile(t, currentRoom.roundState.chain).length > 0);
-        if (playable) {
-          playTile(p.id, playable.id);
-        } else if (currentRoom.roundState.boneyard.length > 0) {
-          drawFromBoneyard(p.id);
-          scheduleBotIfNeeded();
-        } else {
-          passTurn(p.id);
-        }
-      }, 650);
-    }
-
-    function renderSnakeBoard() {
-      const inner = $('boardInner');
-      const empty = $('boardEmpty');
-      const endsLabel = $('endsLabel');
-      const chain = currentRoom?.roundState?.chain || [];
-      inner.innerHTML = '';
-
-      if (chain.length === 0) {
-        empty.classList.remove('hidden');
-        endsLabel.classList.add('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-      endsLabel.classList.remove('hidden');
-      endsLabel.textContent = `الأطراف: ${chain[0].left} | ${chain[chain.length - 1].right}`;
-
-      chain.forEach((node, i) => {
-        const orient = node.isDouble ? 'v' : 'h';
-        const el = createDominoEl(node.left, node.right, orient);
-        if (i === 0) {
-          const badge = document.createElement('span');
-          badge.className = 'end-badge left-1';
-          badge.textContent = `يسار ${node.left}`;
-          el.appendChild(badge);
-        }
-        if (i === chain.length - 1) {
-          const badge = document.createElement('span');
-          badge.className = 'end-badge right-1';
-          badge.textContent = `يمين ${node.right}`;
-          el.appendChild(badge);
-        }
-        inner.appendChild(el);
-      });
-    }
-
-    function renderGame() {
-      if (!currentRoom) return;
-      $('lobby').classList.add('hidden');
-      $('gameScreen').classList.remove('hidden');
-      $('btnLeave').classList.remove('hidden');
-
-      const rs = currentRoom.roundState;
-      $('roomCodeLabel').textContent = currentRoom.code;
-      $('roundLabel').textContent = rs.round;
-      $('boneyardCount').textContent = rs.boneyard.length;
-
-      const turnPlayer = currentRoom.players[rs.turnIndex];
-      const isMyTurn = turnPlayer && turnPlayer.id === clientId && rs.status === 'playing';
-      $('turnBanner').textContent = rs.status === 'playing'
-        ? (isMyTurn ? 'دورك الآن — اختر قطعة' : `دور ${turnPlayer?.name || 'لاعب'}`)
-        : 'انتهت الجولة';
-
-      const playersBar = $('playersBar');
-      playersBar.innerHTML = '';
-      currentRoom.players.forEach((p, idx) => {
-        const active = idx === rs.turnIndex && rs.status === 'playing';
-        const card = document.createElement('div');
-        card.className = `rounded-xl px-3 py-2 border flex items-center justify-between ${
-          active ? 'bg-gold-500/15 border-gold-400' : 'bg-slate-950/70 border-slate-800'
-        }`;
-        card.innerHTML = `
-          <div>
-            <div class="text-xs font-extrabold text-slate-100">${p.name} ${p.id === clientId ? '(أنت)' : ''}</div>
-            <div class="text-[11px] text-slate-400">قطع: ${(rs.hands[p.id] || []).length}</div>
-          </div>
-          <div class="text-sm font-extrabold text-gold-300">${p.score} ن</div>
-        `;
-        playersBar.appendChild(card);
-      });
-
-      renderSnakeBoard();
-
-      const handEl = $('handContainer');
-      handEl.innerHTML = '';
-      const myHand = rs.hands[clientId] || [];
-      myHand.forEach((t) => {
-        const sides = canPlayTile(t, rs.chain);
-        const playable = isMyTurn && sides.length > 0;
-        const el = createDominoEl(t.a, t.b, 'v');
-        if (playable) el.classList.add('playable');
-        if (selectedTileId === t.id) el.classList.add('selected');
-        el.addEventListener('click', () => {
-          if (!isMyTurn) return toast('انتظر دورك');
-          if (sides.length === 0) return toast('هذه القطعة لا تطابق الأطراف');
-          if (sides.length === 2) {
-            if (selectedTileId === t.id) {
-              playTile(clientId, t.id, 'right');
-            } else {
-              selectedTileId = t.id;
-              toast('اضغط مرة أخرى لليمين أو اختر طرفاً');
-              renderGame();
-            }
-          } else {
-            playTile(clientId, t.id, sides[0]);
-          }
-        });
-        handEl.appendChild(el);
-      });
-
-      $('btnDraw').disabled = !isMyTurn || rs.boneyard.length === 0;
-      $('btnPass').disabled = !isMyTurn || myHand.some((t) => canPlayTile(t, rs.chain).length > 0);
-
-      renderModal();
-      scheduleBotIfNeeded();
-    }
-
-    function renderModal() {
-      const rs = currentRoom?.roundState;
-      const modal = $('modal');
-      if (!rs || (rs.status !== 'round_over' && rs.status !== 'match_over')) {
-        modal.classList.add('hidden');
-        return;
-      }
-      modal.classList.remove('hidden');
-      const isMatch = rs.status === 'match_over';
-      $('modalBadge').textContent = isMatch ? 'بطل المباراة (3 جولات)' : `نتيجة الجولة ${rs.round}`;
-      $('modalTitle').textContent = isMatch
-        ? `🏆 الفائز: ${currentRoom.matchWinner?.name || ''}`
-        : `فاز ${rs.roundResult?.winnerName} بالجولة!`;
-      $('modalDesc').textContent = isMatch
-        ? 'اكتملت الجولات الثلاث بنجاح.'
-        : `نقاط الجولة المكتسبة: +${rs.roundResult?.points || 0}`;
-
-      $('modalScores').innerHTML = [...currentRoom.players]
-        .sort((a, b) => b.score - a.score)
-        .map((p, i) => `<div class="flex justify-between"><span>${i + 1}. ${p.name}</span><strong class="text-gold-300">${p.score} نقطة</strong></div>`)
-        .join('');
-
-      $('modalAction').textContent = isMatch ? 'مباراة جديدة' : 'الجولة التالية';
-    }
-
-    // Events
-    document.querySelectorAll('.max-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedMaxPlayers = Number(btn.dataset.max);
-        document.querySelectorAll('.max-btn').forEach((b) => {
-          b.className = 'max-btn rounded-xl p-3 border border-slate-700 bg-slate-950 text-center';
-        });
-        btn.className = 'max-btn rounded-xl p-3 border-2 border-gold-400 bg-gold-500/15 text-center';
-      });
-    });
-
-    $('btnCreateRoom').addEventListener('click', () => {
-      createRoom({ isBot: false, maxPlayers: selectedMaxPlayers, playerName: $('playerName').value });
-    });
-
-    $('btnBotGame').addEventListener('click', () => {
-      createRoom({ isBot: true, maxPlayers: selectedMaxPlayers, playerName: $('playerName').value });
-    });
-
-    $('btnJoinRoom').addEventListener('click', () => {
-      joinRoom($('joinCode').value, $('playerName').value);
-    });
-
-    $('btnCopyLink').addEventListener('click', async () => {
-      if (!currentRoomCode) return;
-      const url = new URL(window.location.href);
-      url.searchParams.set('room', currentRoomCode);
-      try {
-        await navigator.clipboard.writeText(url.toString());
-        toast('تم نسخ رابط الدعوة');
-      } catch {
-        toast(url.toString());
-      }
-    });
-
-    $('btnDraw').addEventListener('click', () => drawFromBoneyard(clientId));
-    $('btnPass').addEventListener('click', () => passTurn(clientId));
-
-    $('modalAction').addEventListener('click', () => {
-      if (!currentRoom) return;
-      if (currentRoom.roundState.status === 'match_over') {
-        currentRoom.players.forEach((p) => (p.score = 0));
-        currentRoom.matchWinner = null;
-        currentRoom.roundState = createInitialRound(currentRoom.players, 1, 0);
-      } else {
-        const nextRound = currentRoom.roundState.round + 1;
-        currentRoom.roundState = createInitialRound(currentRoom.players, nextRound, (nextRound - 1) % currentRoom.players.length);
-      }
-      commitRoom(currentRoom);
-    });
-
-    $('btnLeave').addEventListener('click', () => {
-      clearBotTimer();
-      currentRoom = null;
-      currentRoomCode = null;
-      $('gameScreen').classList.add('hidden');
-      $('lobby').classList.remove('hidden');
-      $('btnLeave').classList.add('hidden');
-      const url = new URL(window.location.href);
-      url.searchParams.delete('room');
-      window.history.replaceState({}, '', url.toString());
-    });
-
-    // Auto-join from ?room=CODE
-    const roomParam = new URLSearchParams(window.location.search).get('room');
-    if (roomParam) {
-      $('joinCode').value = roomParam.toUpperCase();
-      joinRoom(roomParam, $('playerName').value || 'لاعب');
-    }
-
-    if (USER_FIREBASE_CONFIG) {
-      $('connStatus').textContent = '● Firebase مفعّل';
-    }
-  </script>
-</body>
-</html>
+        code, maxPlayers, isBotGame:
